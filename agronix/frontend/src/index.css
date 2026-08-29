@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* Cinematic Animations */
+@keyframes ken-burns {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+
+  50% {
+    transform: scale(1.1) translate(-2%, -1%);
+  }
+
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translateX(0) opacity(0);
+  }
+
+  10% {
+    opacity: 0.8;
+  }
+
+  90% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateX(100px) opacity(0);
+  }
+}
+
+@keyframes sun-ray {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: rotate(5deg) scale(1.2);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.4;
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 30s ease-in-out infinite alternate;
+}
+
+.animate-float-slow {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-drift {
+  animation: drift 20s linear infinite;
+}
+
+.animate-sun-ray {
+  animation: sun-ray 10s ease-in-out infinite;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* -------------------------------------------------------------------------- */
+/*                           MANDATORY BLUR RESET                             */
+/* -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html,
+body,
+main,
+#root,
+.app,
+.layout,
+.dashboard {
+  filter: none !important;
+  backdrop-filter: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  /* Ensure image rendering is crisp */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* -------------------------------------------------------------------------- */
+/*                           BACKGROUND ISOLATION                             */
+/* -------------------------------------------------------------------------- */
+
+.bg-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  /* Behind everything */
+  filter: none !important;
+  backdrop-filter: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  image-rendering: auto;
+  pointer-events: none;
+  background-color: #f0fdf4;
+  /* Fallback green-50 */
+}
+
+.content-layer {
+  position: relative;
+  z-index: 1;
+  /* Above background */
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  /* Create new stacking context */
+}
+
+/* Glass Utility - ONLY apply this to specific cards */
+.glass-card-only {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+/* Strict Background Clarity Rules */
+.animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  filter: none !important;
+  backdrop-filter: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  image-rendering: auto;
+  pointer-events: none;
+}
+
+.app-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+/* Ensure no inheritance of filters */
+body,
+main,
+#root {
+  filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* SaaS Hover Effect - Global Utility */
+.hover-card {
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, filter 0.3s ease-in-out;
+  will-change: transform, box-shadow, filter;
+  /* GPU acceleration hint */
+}
+
+.hover-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  filter: brightness(1.02);
+  /* Subtle brightness boost, no blur */
+}
